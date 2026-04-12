@@ -3,8 +3,11 @@ fn calc(x:u32,y:u32,op:u32)->u32{
     let result:u32;
     match op{
         1 => result = x+y,
+        2 => result = x-y,
+        3 => result = x*y,
+        4 => result = x/y,
         _ =>{
-        println!("no match found");
+        println!("please choose a valid operator");
         return 1;
         }
     }
@@ -37,7 +40,7 @@ fn main() {
             return;
         }
     };
-    println!("Enter operator:");
+    println!("Enter operator:\n1.Addition\n2.Subtraction\n3.Multiplication\n4.Division");
     io::stdin()
         .read_line(&mut op).expect("Failed to read input");
     let op:u32= match op.trim().parse(){
